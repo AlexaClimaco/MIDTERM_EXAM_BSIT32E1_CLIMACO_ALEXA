@@ -1,0 +1,22 @@
+# .NET
+bin/
+obj/
+*.db
+*.db-journal
+
+# Node
+node_modules/
+dist/
+.env.local
+
+# IDE
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# OS
+.DS_Store
+Thumbs.db

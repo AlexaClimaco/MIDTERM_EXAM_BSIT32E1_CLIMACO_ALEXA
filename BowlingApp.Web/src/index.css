@@ -1,0 +1,295 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  min-height: 100vh;
+  color: #fff;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header .mode-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  margin-top: 10px;
+}
+
+.mode-badge.mock {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.mode-badge.live {
+  background-color: #28a745;
+  color: #fff;
+}
+
+/* Player Setup */
+.player-setup {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.player-setup h2 {
+  margin-bottom: 20px;
+}
+
+.player-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.player-inputs input {
+  flex: 1;
+  min-width: 150px;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
+
+.btn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Game Board */
+.game-board {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.scoreboard {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.scoreboard th,
+.scoreboard td {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px;
+  text-align: center;
+}
+
+.scoreboard th {
+  background: rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+}
+
+.player-row {
+  transition: background-color 0.3s;
+}
+
+.player-row.active {
+  background: rgba(59, 130, 246, 0.3);
+}
+
+.player-name {
+  font-weight: bold;
+  text-align: left !important;
+  padding-left: 15px !important;
+  min-width: 120px;
+}
+
+.frame-cell {
+  min-width: 70px;
+  position: relative;
+}
+
+.frame-cell.current {
+  background: rgba(234, 179, 8, 0.4);
+  cursor: pointer;
+}
+
+.frame-cell.current:hover {
+  background: rgba(234, 179, 8, 0.6);
+}
+
+.frame-rolls {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.roll {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.roll.strike {
+  color: #f59e0b;
+  font-weight: bold;
+}
+
+.roll.spare {
+  color: #10b981;
+  font-weight: bold;
+}
+
+.frame-score {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.total-score {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #f59e0b;
+  min-width: 60px;
+}
+
+/* Roll Input Section */
+.roll-input-section {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.roll-input-section h3 {
+  margin-bottom: 15px;
+}
+
+.pin-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.pin-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pin-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.pin-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #1e293b;
+  border-radius: 15px;
+  padding: 30px;
+  max-width: 400px;
+  width: 90%;
+}
+
+.modal h3 {
+  margin-bottom: 20px;
+}
+
+.modal-close {
+  margin-top: 15px;
+}
+
+/* Game Complete */
+.game-complete {
+  text-align: center;
+  padding: 40px;
+  background: rgba(34, 197, 94, 0.2);
+  border-radius: 15px;
+  margin-top: 30px;
+}
+
+.game-complete h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #22c55e;
+}
+
+.winner {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.final-score {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #f59e0b;
+}
